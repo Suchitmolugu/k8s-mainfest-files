@@ -1,0 +1,24 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeploymnt
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      env: test
+      client: tcs
+  template:
+    metadata:
+      name: deploy-pods
+      labels:
+        env: test
+        client: tcs
+    spec:
+      containers:
+        - name: cont1
+          image: shaikmustafa/cycle
+          ports:
+            - containerPort: 80
+
