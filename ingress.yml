@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+  - http:
+      paths:
+      - path: /bus(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: bus-svc
+            port:
+              number: 80
+
+      - path: /urbanmart(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: urbnmrt-svc
+            port:
+              number: 80
